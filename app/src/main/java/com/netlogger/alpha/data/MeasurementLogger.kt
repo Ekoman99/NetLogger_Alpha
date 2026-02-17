@@ -29,9 +29,10 @@ class MeasurementLogger(context: Context) {
         .create()
 
     // Storage directory for logs
-    private val storageDir: File = File(context.filesDir, "measurements").apply {
-        if (!exists()) mkdirs()
-    }
+    private val storageDir: File =
+        File(context.getExternalFilesDir(null), "measurements").apply {
+            if (!exists()) mkdirs()
+        }
 
     /**
      * Start continuous GPS updates (call in onResume)

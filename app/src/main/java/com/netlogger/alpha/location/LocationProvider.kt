@@ -33,11 +33,8 @@ class LocationProvider(private val context: Context) {
     private val continuousLocationCallback = object : LocationCallback() {
         override fun onLocationResult(result: LocationResult) {
             result.lastLocation?.let { location ->
-                // Keep the location with best accuracy
-                val current = currentLocation
-                if (current == null || location.accuracy <= current.accuracy) {
-                    currentLocation = location
-                }
+                // Always update to latest location for continuous tracking
+                currentLocation = location
                 locationListener?.invoke(location)
             }
         }
@@ -66,9 +63,9 @@ class LocationProvider(private val context: Context) {
 
         val locationRequest = LocationRequest.Builder(
             Priority.PRIORITY_HIGH_ACCURACY,
-            2000 // Update every 2 seconds
+            1000 // Update every 1 second to match measurement interval
         ).apply {
-            setMinUpdateIntervalMillis(1000)
+            setMinUpdateIntervalMillis(500)
             setWaitForAccurateLocation(false)
         }.build()
 
